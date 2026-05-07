@@ -1,0 +1,13 @@
+# Maven
+backend/target/
+backend/*.log
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

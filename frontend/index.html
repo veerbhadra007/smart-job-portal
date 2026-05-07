@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentMatch — Smart Job Portal</title>
+    <meta name="description" content="Find your perfect job with AI-powered skill matching. Upload your resume, add skills, and get matched instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+    <!-- Left Panel -->
+    <div class="auth-left">
+        <div class="auth-brand">
+            <div class="brand-logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="12" fill="url(#grad1)"/>
+                    <path d="M12 20C12 15.58 15.58 12 20 12C24.42 12 28 15.58 28 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="20" cy="20" r="4" fill="white"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#6C63FF"/>
+                            <stop offset="100%" stop-color="#4FACFE"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-name">TalentMatch</span>
+        </div>
+        <h1 class="auth-hero-title">Your Career, <br><span class="gradient-text">Perfectly Matched</span></h1>
+        <p class="auth-hero-sub">Upload skills, discover jobs tailored to you, and apply with a match score that shows employers why you fit.</p>
+        <div class="auth-features">
+            <div class="feature-chip"><span>⚡</span> Instant Skill Matching</div>
+            <div class="feature-chip"><span>📊</span> Match % Score</div>
+            <div class="feature-chip"><span>📄</span> Resume Upload</div>
+            <div class="feature-chip"><span>🎯</span> Smart Job Filter</div>
+        </div>
+        <div class="auth-stats">
+            <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Jobs Listed</span></div>
+            <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Users Hired</span></div>
+            <div class="stat"><span class="stat-num">95%</span><span class="stat-label">Match Rate</span></div>
+        </div>
+    </div>
+
+    <!-- Right Panel — Auth Forms -->
+    <div class="auth-right">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tab-login" onclick="showTab('login')">Sign In</button>
+                <button class="tab-btn" id="tab-register" onclick="showTab('register')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <h2 class="form-title">Welcome back 👋</h2>
+                <p class="form-subtitle">Sign in to your TalentMatch account</p>
+
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="login-username" placeholder="Enter username or email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                        <button type="button" class="eye-toggle" onclick="togglePassword('login-password', this)">👁</button>
+                    </div>
+                </div>
+
+                <div id="login-error" class="form-error hidden"></div>
+
+                <button type="submit" class="btn-primary" id="login-btn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loader hidden">⟳</span>
+                </button>
+
+                <p class="form-switch">Don't have an account? <a href="#" onclick="showTab('register')">Create one</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+                <h2 class="form-title">Create Account ✨</h2>
+                <p class="form-subtitle">Join thousands getting matched with great jobs</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-fullname">Full Name</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">✏️</span>
+                            <input type="text" id="reg-fullname" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="reg-username" placeholder="johndoe" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="reg-email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6">
+                        <button type="button" class="eye-toggle" onclick="togglePassword('reg-password', this)">👁</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>I am a...</label>
+                    <div class="role-selector">
+                        <label class="role-option active" id="role-user">
+                            <input type="radio" name="role" value="USER" checked>
+                            <span class="role-icon">🔍</span>
+                            <span class="role-label">Job Seeker</span>
+                        </label>
+                        <label class="role-option" id="role-employer">
+                            <input type="radio" name="role" value="EMPLOYER">
+                            <span class="role-icon">🏢</span>
+                            <span class="role-label">Employer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="register-error" class="form-error hidden"></div>
+
+                <button type="submit" class="btn-primary" id="register-btn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loader hidden">⟳</span>
+                </button>
+
+                <p class="form-switch">Already have an account? <a href="#" onclick="showTab('login')">Sign in</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
