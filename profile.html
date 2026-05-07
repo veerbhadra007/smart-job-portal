@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — TalentMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="url(#gradS3)"/>
+                <path d="M12 20C12 15.58 15.58 12 20 12C24.42 12 28 15.58 28 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="4" fill="white"/>
+                <defs><linearGradient id="gradS3" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#4FACFE"/></linearGradient></defs>
+            </svg>
+            <span>TalentMatch</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+            <a href="jobs.html" class="nav-item"><span class="nav-icon">💼</span><span class="nav-label">Browse Jobs</span></a>
+            <a href="profile.html" class="nav-item active"><span class="nav-icon">👤</span><span class="nav-label">My Profile</span></a>
+            <a href="post-job.html" class="nav-item employer-only hidden"><span class="nav-icon">➕</span><span class="nav-label">Post a Job</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-mini">
+                <div class="user-avatar" id="sidebar-avatar">J</div>
+                <div class="user-info-mini">
+                    <span class="user-name-mini" id="sidebar-name">Loading...</span>
+                    <span class="user-role-mini" id="sidebar-role">User</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">🚪</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">My Profile</h1>
+                <p class="page-subtitle">Manage your skills, resume, and personal info</p>
+            </div>
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        </header>
+
+        <div class="profile-layout">
+            <!-- Left: Info Card -->
+            <div class="profile-left">
+                <div class="card profile-card">
+                    <div class="profile-avatar-wrap" style="cursor:pointer; position:relative;" onclick="document.getElementById('avatar-upload').click()" title="Click to upload profile photo">
+                        <div class="profile-avatar" id="profile-avatar-display">J</div>
+                        <div class="profile-avatar-ring"></div>
+                        <div class="avatar-hover-overlay" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;color:white;opacity:0;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0">📸 Edit</div>
+                    </div>
+                    <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
+                    <h2 class="profile-name" id="profile-name-display">Loading...</h2>
+                    <p class="profile-role-badge" id="profile-role-display">User</p>
+                    <p class="profile-email" id="profile-email-display">—</p>
+
+                    <div class="profile-meta-list">
+                        <div class="meta-item"><span>📞</span><span id="profile-phone-display">Not set</span></div>
+                        <div class="meta-item"><span>📍</span><span id="profile-location-display">Not set</span></div>
+                        <div class="meta-item"><span>🐙</span><span id="profile-github-display">Not set</span></div>
+                        <div class="meta-item"><span>💼</span><span id="profile-linkedin-display">Not set</span></div>
+                    </div>
+
+                    <div class="resume-section">
+                        <p class="resume-label">Resume (PDF, Word, PPT)</p>
+                        <div id="resume-status" class="resume-status">No resume uploaded</div>
+                        <label class="btn-outline resume-upload-btn" for="resume-file">
+                            📎 Upload Resume
+                        </label>
+                        <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.ppt,.pptx" style="display:none" onchange="uploadResume(this)">
+                        <div id="resume-upload-msg" class="hidden form-success" style="margin-top:8px;font-size:13px"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Edit & Skills -->
+            <div class="profile-right">
+                <!-- Edit Profile -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Edit Profile</h2>
+                        <button class="btn-primary btn-sm" onclick="saveProfile()">Save Changes</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-fullname">Full Name</label>
+                            <input type="text" id="edit-fullname" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-phone">Phone</label>
+                            <input type="tel" id="edit-phone" placeholder="+1 234 567 890">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-location">Location</label>
+                        <input type="text" id="edit-location" placeholder="City, Country">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-github">GitHub Profile URL</label>
+                            <input type="url" id="edit-github" placeholder="https://github.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-linkedin">LinkedIn Profile URL</label>
+                            <input type="url" id="edit-linkedin" placeholder="https://linkedin.com/in/...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-bio">Bio</label>
+                        <textarea id="edit-bio" rows="3" placeholder="Tell employers about yourself..."></textarea>
+                    </div>
+                    <div id="profile-save-msg" class="hidden"></div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">My Skills</h2>
+                        <span class="skill-count" id="skill-count-badge">0 skills</span>
+                    </div>
+
+                    <div class="add-skill-row">
+                        <input type="text" id="new-skill-name" placeholder="e.g. React, Java, Python...">
+                        <select id="new-skill-level">
+                            <option value="BEGINNER">Beginner</option>
+                            <option value="INTERMEDIATE" selected>Intermediate</option>
+                            <option value="ADVANCED">Advanced</option>
+                            <option value="EXPERT">Expert</option>
+                        </select>
+                        <button class="btn-primary" onclick="addSkill()">+ Add Skill</button>
+                    </div>
+
+                    <div id="skills-container" class="skills-grid">
+                        <div class="loading-state">
+                            <div class="spinner"></div><p>Loading skills...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

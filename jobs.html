@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Jobs — TalentMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="url(#gradS2)"/>
+                <path d="M12 20C12 15.58 15.58 12 20 12C24.42 12 28 15.58 28 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="4" fill="white"/>
+                <defs><linearGradient id="gradS2" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#4FACFE"/></linearGradient></defs>
+            </svg>
+            <span>TalentMatch</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+            <a href="jobs.html" class="nav-item active"><span class="nav-icon">💼</span><span class="nav-label">Browse Jobs</span></a>
+            <a href="profile.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">My Profile</span></a>
+            <a href="post-job.html" class="nav-item employer-only hidden"><span class="nav-icon">➕</span><span class="nav-label">Post a Job</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-mini">
+                <div class="user-avatar" id="sidebar-avatar">J</div>
+                <div class="user-info-mini">
+                    <span class="user-name-mini" id="sidebar-name">Loading...</span>
+                    <span class="user-role-mini" id="sidebar-role">User</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">🚪</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Browse Jobs</h1>
+                <p class="page-subtitle">Discover opportunities matched to your skills</p>
+            </div>
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        </header>
+
+        <div class="search-bar-wrap">
+            <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="job-search" placeholder="Search jobs, companies, skills...">
+                <button class="btn-primary search-btn" onclick="searchJobs()">Search</button>
+            </div>
+            <div class="filter-row">
+                <button class="filter-chip active" onclick="filterJobs('all', this)">All Jobs</button>
+                <button class="filter-chip" onclick="filterJobs('matching', this)">🎯 Best Match</button>
+                <button class="filter-chip" onclick="filterByType('FULL_TIME', this)">Full Time</button>
+                <button class="filter-chip" onclick="filterByType('REMOTE', this)">Remote</button>
+                <button class="filter-chip" onclick="filterByType('INTERNSHIP', this)">Internship</button>
+            </div>
+        </div>
+
+        <div class="results-meta"><span id="job-count">Loading jobs...</span></div>
+
+        <div class="jobs-grid" id="jobs-grid">
+            <div class="loading-state" style="grid-column:1/-1">
+                <div class="spinner"></div><p>Loading jobs...</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Apply Modal -->
+<div class="modal-overlay hidden" id="apply-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-job-title">Apply for Job</h3>
+            <button class="modal-close" onclick="closeApplyModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="match-banner" id="modal-match-banner">
+                <div class="match-ring">
+                    <svg viewBox="0 0 80 80" class="match-svg">
+                        <circle cx="40" cy="40" r="34" fill="none" stroke="#1e293b" stroke-width="8"/>
+                        <circle cx="40" cy="40" r="34" fill="none" stroke="url(#matchGrad)" stroke-width="8"
+                                stroke-dasharray="213.6" stroke-dashoffset="213.6"
+                                stroke-linecap="round" id="match-circle" transform="rotate(-90 40 40)"/>
+                        <defs>
+                            <linearGradient id="matchGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#6C63FF"/>
+                                <stop offset="100%" stop-color="#4FACFE"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="match-value" id="modal-match-pct">0%</span>
+                </div>
+                <div class="match-details">
+                    <p class="match-label">Skill Match Score</p>
+                    <p class="match-skills-text" id="modal-match-skills">Loading skill analysis...</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="cover-letter">Cover Letter <span class="optional">(optional)</span></label>
+                <textarea id="cover-letter" placeholder="Tell the employer why you're a great fit..." rows="5"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-outline" onclick="closeApplyModal()">Cancel</button>
+            <button class="btn-primary" id="confirm-apply-btn" onclick="confirmApply()">Submit Application</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/jobs.js"></script>
+</body>
+</html>

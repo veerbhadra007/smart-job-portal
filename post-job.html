@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job — TalentMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="url(#gradS4)"/>
+                <path d="M12 20C12 15.58 15.58 12 20 12C24.42 12 28 15.58 28 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="4" fill="white"/>
+                <defs><linearGradient id="gradS4" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#4FACFE"/></linearGradient></defs>
+            </svg>
+            <span>TalentMatch</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+            <a href="jobs.html" class="nav-item"><span class="nav-icon">💼</span><span class="nav-label">Browse Jobs</span></a>
+            <a href="profile.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">My Profile</span></a>
+            <a href="post-job.html" class="nav-item active employer-only"><span class="nav-icon">➕</span><span class="nav-label">Post a Job</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-mini">
+                <div class="user-avatar" id="sidebar-avatar">J</div>
+                <div class="user-info-mini">
+                    <span class="user-name-mini" id="sidebar-name">Loading...</span>
+                    <span class="user-role-mini" id="sidebar-role">User</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">🚪</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Post a Job</h1>
+                <p class="page-subtitle">Create a new job listing and attract skilled candidates</p>
+            </div>
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        </header>
+
+        <div class="post-job-layout">
+            <div class="card post-job-card">
+                <form id="post-job-form" onsubmit="submitJob(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-title">Job Title *</label>
+                            <input type="text" id="job-title" placeholder="e.g. Senior React Developer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-company">Company Name *</label>
+                            <input type="text" id="job-company" placeholder="e.g. TechCorp Inc." required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-description">Job Description</label>
+                        <textarea id="job-description" rows="5" placeholder="Describe the role, responsibilities, and what you're looking for..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-location">Location</label>
+                            <input type="text" id="job-location" placeholder="e.g. New York, NY or Remote">
+                        </div>
+                        <div class="form-group">
+                            <label for="job-salary">Salary Range</label>
+                            <input type="text" id="job-salary" placeholder="e.g. $80,000 - $120,000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-type">Job Type</label>
+                            <select id="job-type">
+                                <option value="FULL_TIME">Full Time</option>
+                                <option value="PART_TIME">Part Time</option>
+                                <option value="CONTRACT">Contract</option>
+                                <option value="REMOTE">Remote</option>
+                                <option value="INTERNSHIP">Internship</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-exp">Experience Level</label>
+                            <select id="job-exp">
+                                <option value="ENTRY">Entry Level</option>
+                                <option value="MID" selected>Mid Level</option>
+                                <option value="SENIOR">Senior Level</option>
+                                <option value="LEAD">Lead / Manager</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Required Skills -->
+                    <div class="form-group">
+                        <label>Required Skills *</label>
+                        <p class="field-hint">Add skills that candidates must have for this role</p>
+                        <div class="skill-input-row">
+                            <input type="text" id="req-skill-input" placeholder="Type a skill and press Enter or click Add" onkeydown="handleSkillKey(event)">
+                            <button type="button" class="btn-outline" onclick="addReqSkill()">+ Add</button>
+                        </div>
+                        <div id="req-skills-tags" class="skills-tags"></div>
+                        <input type="hidden" id="req-skills-data">
+                    </div>
+
+                    <div id="post-job-error" class="form-error hidden"></div>
+                    <div id="post-job-success" class="form-success hidden"></div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-outline" onclick="window.location.href='jobs.html'">Cancel</button>
+                        <button type="submit" class="btn-primary" id="post-job-btn">
+                            <span id="post-job-btn-text">🚀 Post Job</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="post-job-tips card">
+                <h3>💡 Tips for a Great Listing</h3>
+                <ul class="tips-list">
+                    <li>Be specific about the role and responsibilities</li>
+                    <li>List skills in order of importance</li>
+                    <li>Include salary range to attract more applicants</li>
+                    <li>Mention remote/flexible options if available</li>
+                    <li>Use clear, inclusive language</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/post-job.js"></script>
+</body>
+</html>
