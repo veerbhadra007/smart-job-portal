@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function checkAuth() {
     const token = localStorage.getItem('token');
     const path = window.location.pathname;
-    const isAuthPage = path.endsWith('index.html') || path === '/';
+    const isAuthPage = path.endsWith('index.html') || path.endsWith('login.html') || path.endsWith('register.html') || path === '/';
 
     if (!token && !isAuthPage) {
         window.location.href = 'index.html';
@@ -34,14 +34,64 @@ function setupUserUI() {
     const sidebarRole = document.getElementById('sidebar-role');
     const sidebarAvatar = document.getElementById('sidebar-avatar');
 
+    const avatarUrl = localStorage.getItem('avatarUrl');
     if (sidebarName) sidebarName.textContent = name;
-    if (sidebarRole) sidebarRole.textContent = role === 'EMPLOYER' ? 'Employer' : 'Job Seeker';
-    if (sidebarAvatar && name) sidebarAvatar.textContent = name.charAt(0).toUpperCase();
+    
+    let roleDisplay = 'Job Seeker';
+    if (role === 'EMPLOYER') roleDisplay = 'Employer';
+    else if (role && role !== 'USER' && role !== 'null') {
+        // Clean up role: remove "Fresher" (case-insensitive)
+        roleDisplay = role.replace(/\bFresher\b/gi, '').trim();
+        if (!roleDisplay) roleDisplay = 'Job Seeker';
+    }
+    
+    if (sidebarRole) sidebarRole.textContent = roleDisplay;
+    
+    if (sidebarAvatar) {
+        if (avatarUrl && avatarUrl !== 'null') {
+            sidebarAvatar.innerHTML = `<img src="${avatarUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+        } else if (name) {
+            sidebarAvatar.textContent = name.charAt(0).toUpperCase();
+        }
+    }
 
     // Show/Hide Employer specific features
     if (role === 'EMPLOYER') {
         const employerElements = document.querySelectorAll('.employer-only');
         employerElements.forEach(el => el.classList.remove('hidden'));
+    } else {
+        updateSidebarStats();
+    }
+}
+
+async function updateSidebarStats() {
+    try {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+
+        // Fetch applications to get count
+        // Note: Using the API directly here
+        const response = await fetch(`${api.baseUrl}/applications/my`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        
+        if (response.ok) {
+            const applications = await response.json();
+            const count = applications.length;
+            const badge = document.getElementById('applied-count-badge');
+            if (badge) {
+                badge.textContent = count;
+                if (count > 0) {
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+        }
+    } catch (err) {
+        console.error("Failed to update sidebar stats:", err);
     }
 }
 

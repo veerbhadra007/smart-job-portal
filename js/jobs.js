@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('job-search').value = search;
         searchJobs(search);
     }
+    const searchInput = document.getElementById('job-search');
+    if (searchInput) searchInput.focus();
 });
 
 async function loadJobs() {
@@ -28,8 +30,16 @@ async function loadJobs() {
 function renderJobs(jobs) {
     const grid = document.getElementById('jobs-grid');
     const countEl = document.getElementById('job-count');
+    const keyword = document.getElementById('job-search').value;
+    const count = jobs.length;
     
-    countEl.textContent = `Showing ${jobs.length} jobs`;
+    if (keyword && keyword.trim() !== '') {
+        const plural = count === 1 ? 'job is' : 'jobs are';
+        countEl.innerHTML = `Found <strong style="color:var(--primary);font-size:18px">${count}</strong> ${plural} there for "<span style="color:var(--secondary)">${keyword}</span>" you can apply.`;
+    } else {
+        const plural = count === 1 ? 'job is' : 'jobs are';
+        countEl.innerHTML = `Showing <strong style="color:var(--primary);font-size:18px">${count}</strong> available ${plural} there you can apply.`;
+    }
     
     if (jobs.length === 0) {
         grid.innerHTML = `
@@ -50,7 +60,7 @@ function renderJobs(jobs) {
     });
     
     let html = '';
-    jobs.forEach(job => {
+    jobs.forEach((job, index) => {
         const isEmployer = localStorage.getItem('role') === 'EMPLOYER';
         const isMyJob = job.postedByUsername === localStorage.getItem('username');
         
@@ -58,7 +68,7 @@ function renderJobs(jobs) {
         let skillsHtml = '';
         if (job.requiredSkills && job.requiredSkills.length > 0) {
             skillsHtml = job.requiredSkills.slice(0, 4).map(skill => 
-                `<span class="skill-tag" style="cursor:pointer; transition:all 0.2s" onclick="document.getElementById('job-search').value='${skill}'; searchJobs('${skill}')" onmouseover="this.style.background='var(--primary)'; this.style.color='white'" onmouseout="this.style.background='rgba(108, 99, 255, 0.1)'; this.style.color='var(--primary)'" title="Search for ${skill}">${skill}</span>`
+                `<span class="skill-tag" style="cursor:pointer; transition:all 0.2s" onclick="handleSkillClick('${skill}')" onmouseover="this.style.background='var(--primary)'; this.style.color='white'" onmouseout="this.style.background='rgba(108, 99, 255, 0.1)'; this.style.color='var(--primary)'" title="Search for ${skill}">${skill}</span>`
             ).join('');
             if (job.requiredSkills.length > 4) {
                 skillsHtml += `<span class="skill-tag">+${job.requiredSkills.length - 4} more</span>`;
@@ -69,7 +79,7 @@ function renderJobs(jobs) {
         let matchHtml = '';
         if (!isEmployer && job.matchPercentage !== undefined) {
             const matchClass = job.matchPercentage >= 70 ? 'match-high' : 
-                              (job.matchPercentage >= 40 ? 'match-med' : 'match-low');
+                               (job.matchPercentage >= 40 ? 'match-med' : 'match-low');
             matchHtml = `<span class="match-badge ${matchClass}">🎯 ${job.matchPercentage}% Match</span>`;
         }
         
@@ -83,6 +93,7 @@ function renderJobs(jobs) {
         
         html += `
             <div class="job-card">
+                <div class="job-serial">#${index + 1}</div>
                 <div class="job-header">
                     <div>
                         <div class="job-company">${job.company}</div>
@@ -120,6 +131,21 @@ function debounceSearch(val) {
     searchTimeout = setTimeout(() => {
         searchJobs(val);
     }, 500);
+}
+
+async function handleSkillClick(skill) {
+    document.getElementById('job-search').value = skill;
+    
+    // Clear other filters
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.filter-chip')[0].classList.add('active'); // Reset to 'All Jobs'
+    
+    await searchJobs(skill);
+    
+    // Show toast with count
+    const count = document.querySelectorAll('.job-card').length;
+    const plural = count === 1 ? 'job is' : 'jobs are';
+    showToast(`Great! ${count} ${plural} there for "${skill}" you can apply!`, 'success');
 }
 
 async function searchJobs(keyword) {
@@ -241,6 +267,9 @@ async function confirmApply() {
         
         closeApplyModal();
         showToast('Application submitted successfully! 🎉');
+        if (typeof updateSidebarStats === 'function') {
+            updateSidebarStats();
+        }
     } catch (err) {
         alert(err.message);
     } finally {

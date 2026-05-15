@@ -1,14 +1,27 @@
 // Mock API to make the frontend work without Java Backend
 const api = {
     async request(endpoint, options = {}) {
-        return new Promise((resolve) => {
+        // Force update to user's real info if still using demo info
+        const existing = localStorage.getItem('mockProfileV3');
+        if (existing) {
+            const p = JSON.parse(existing);
+            if (p.email === 'fullstack.dev@example.com' || p.fullName === 'Demo Full Stack Developer') {
+                p.fullName = 'Veerbhadra Swamy';
+                p.email = 'veerbhadra@gmail.com';
+                p.role = 'FULL STACK DEVELOPER FRESHER';
+                localStorage.setItem('mockProfileV3', JSON.stringify(p));
+            }
+        }
+
+        const { method = 'GET', body = null } = options;
+        return new Promise((resolve, reject) => {
             setTimeout(() => {
                 // Initializing persistent fixed profile in localStorage
                 if (!localStorage.getItem('mockProfileV3')) {
                     localStorage.setItem('mockProfileV3', JSON.stringify({
-                        fullName: 'Demo Full Stack Developer',
-                        email: 'fullstack.dev@example.com',
-                        role: 'USER',
+                        fullName: 'Veerbhadra Swamy',
+                        email: 'veerbhadra@gmail.com',
+                        role: 'FULL STACK DEVELOPER FRESHER',
                         phone: '+1 987 654 3210',
                         location: 'San Francisco, CA',
                         github: 'https://github.com/fullstackdev',
@@ -17,34 +30,42 @@ const api = {
                         bio: 'I am a passionate Full Stack Developer with 5 years of experience building scalable web applications. I specialize in React for the frontend and Java Spring Boot / Node.js for the backend. Experienced with databases, cloud deployments, and CI/CD pipelines.',
                         resumePath: null,
                         skills: [
-                            { id: 1, skillName: 'React', level: 'EXPERT' },
-                            { id: 2, skillName: 'JavaScript', level: 'EXPERT' },
-                            { id: 3, skillName: 'Java', level: 'ADVANCED' },
-                            { id: 4, skillName: 'Spring Boot', level: 'ADVANCED' },
-                            { id: 5, skillName: 'Node.js', level: 'INTERMEDIATE' },
-                            { id: 6, skillName: 'Express', level: 'INTERMEDIATE' },
-                            { id: 7, skillName: 'MySQL', level: 'ADVANCED' },
-                            { id: 8, skillName: 'MongoDB', level: 'INTERMEDIATE' },
-                            { id: 9, skillName: 'TypeScript', level: 'INTERMEDIATE' },
-                            { id: 10, skillName: 'Docker', level: 'INTERMEDIATE' },
-                            { id: 11, skillName: 'Git / GitHub', level: 'EXPERT' },
-                            { id: 12, skillName: 'AWS', level: 'BEGINNER' },
-                            { id: 13, skillName: 'REST APIs', level: 'EXPERT' },
-                            { id: 14, skillName: 'HTML / CSS', level: 'EXPERT' }
-                        ]
+                            { skillName: 'Java', level: 'ADVANCED' },
+                            { skillName: 'Spring Boot', level: 'ADVANCED' },
+                            { skillName: 'HTML', level: 'EXPERT' },
+                            { skillName: 'CSS', level: 'EXPERT' },
+                            { skillName: 'Bootstrap', level: 'ADVANCED' },
+                            { skillName: 'REST API', level: 'EXPERT' },
+                            { skillName: 'JDBC', level: 'ADVANCED' },
+                            { skillName: 'MySQL', level: 'ADVANCED' },
+                            { skillName: 'Git / GitHub', level: 'EXPERT' }
+                        ],
+                        education: [
+                            { degree: 'Bachelor of Engineering in CS', school: 'VTU University', year: '2020 - 2024' }
+                        ],
+                        internships: [
+                            { role: 'Java Developer Intern', company: 'TechSolutions Pvt Ltd', duration: '6 Months', desc: 'Worked on building RESTful APIs using Spring Boot and Hibernate.' }
+                        ],
+                        projects: [
+                            { name: 'Job Portal', tech: 'Spring Boot, React, MySQL', desc: 'A full-stack platform with real-time matching and professional resume generation.' },
+                            { name: 'Student Grade Management System', tech: 'Java, Spring Boot, MySQL, PDF Export', desc: 'Developed a comprehensive system for tracking student performance and exporting detailed reports.' },
+                            { name: 'Netflix Clone', tech: 'React, Firebase, TMDB API', desc: 'Built a high-performance streaming UI with real-time movie data and user authentication.' },
+                            { name: 'Weather App', tech: 'JavaScript, OpenWeather API', desc: 'Created a responsive weather tracking application with live location updates and forecasts.' }
+                        ],
+                        certifications: ['Full Stack Java Development', 'Google Cloud Fundamentals', 'Oracle Certified Associate']
                     }));
                 }
 
-                // Dashboard - My Applications
-                if (endpoint.includes('/applications/my')) {
-                    resolve([
+                // Initializing persistent mock applications
+                if (!localStorage.getItem('mockApplications')) {
+                    localStorage.setItem('mockApplications', JSON.stringify([
                         {
                             id: 1,
                             jobTitle: 'Senior Full Stack Developer',
                             company: 'TechCorp Inc.',
                             matchPercentage: 95.0,
                             status: 'REVIEWED',
-                            appliedAt: new Date().toISOString()
+                            appliedAt: new Date(Date.now() - 172800000).toISOString()
                         },
                         {
                             id: 2,
@@ -54,7 +75,12 @@ const api = {
                             status: 'SHORTLISTED',
                             appliedAt: new Date(Date.now() - 86400000).toISOString()
                         }
-                    ]);
+                    ]));
+                }
+
+                // Dashboard - My Applications
+                if (endpoint.includes('/applications/my')) {
+                    resolve(JSON.parse(localStorage.getItem('mockApplications')));
                     return;
                 }
                 
@@ -145,13 +171,27 @@ const api = {
                     const skills = skillSets[Math.floor(Math.random() * skillSets.length)];
                     const matchPct = Math.floor(Math.random() * 60) + 40; // 40-100%
                     
+                    const jobTypeRoll = Math.random();
+                    let type = 'FULL_TIME';
+                    let loc = locStr;
+
+                    if (jobTypeRoll > 0.85) {
+                        type = 'INTERNSHIP';
+                        loc = Math.random() > 0.5 ? 'Remote' : locStr;
+                    } else if (jobTypeRoll > 0.7) {
+                        type = 'REMOTE';
+                        loc = 'Remote';
+                    } else if (jobTypeRoll > 0.6) {
+                        type = 'CONTRACT';
+                    }
+                    
                     allJobsList.push({
                         id: i,
-                        title: titleStr + (Math.random() > 0.5 ? ' (Senior)' : ' (Mid-Level)'),
+                        title: titleStr + (type === 'INTERNSHIP' ? ' (Intern)' : (Math.random() > 0.5 ? ' (Senior)' : ' (Mid-Level)')),
                         company: companyStr,
-                        location: locStr,
-                        jobType: Math.random() > 0.8 ? 'CONTRACT' : 'FULL_TIME',
-                        salaryRange: `$${Math.floor(Math.random() * 60) + 70}k - $${Math.floor(Math.random() * 80) + 130}k`,
+                        location: loc,
+                        jobType: type,
+                        salaryRange: type === 'INTERNSHIP' ? `$${Math.floor(Math.random() * 20) + 20}k - $${Math.floor(Math.random() * 30) + 40}k` : `$${Math.floor(Math.random() * 60) + 70}k - $${Math.floor(Math.random() * 80) + 130}k`,
                         description: `We are looking for a talented ${titleStr} to join ${companyStr}. You will be working on exciting projects with a great team!`,
                         requiredSkills: skills,
                         createdAt: new Date(Date.now() - Math.random() * 10000000000).toISOString(),
@@ -159,18 +199,38 @@ const api = {
                     });
                 }
 
+                // Jobs - Total Count
+                if (endpoint === '/jobs/count') {
+                    resolve({ count: allJobsList.length });
+                    return;
+                }
+
+                // Jobs - Count by skill
+                if (endpoint.includes('/jobs/count-by-skill')) {
+                    const urlParams = new URLSearchParams(endpoint.split('?')[1]);
+                    const skill = (urlParams.get('skill') || '').toLowerCase();
+                    const count = allJobsList.filter(job => 
+                        job.requiredSkills.some(s => s.toLowerCase() === skill)
+                    ).length;
+                    resolve({ count });
+                    return;
+                }
+
                 // Jobs - All Jobs or Search
                 if (endpoint === '/jobs' || endpoint.includes('/jobs/search')) {
                     if (endpoint.includes('/jobs/search')) {
                         const urlParams = new URLSearchParams(endpoint.split('?')[1]);
                         const keyword = (urlParams.get('keyword') || '').toLowerCase();
-                        const filtered = allJobsList.filter(job => 
-                            job.title.toLowerCase().includes(keyword) || 
-                            job.company.toLowerCase().includes(keyword) || 
-                            job.location.toLowerCase().includes(keyword) ||
-                            job.description.toLowerCase().includes(keyword) ||
-                            job.requiredSkills.some(s => s.toLowerCase().includes(keyword))
-                        );
+                        const filtered = allJobsList.filter(job => {
+                            const k = keyword.toLowerCase();
+                            // Strict check: if it's a known skill, only show jobs with that skill
+                            const hasSkill = job.requiredSkills.some(s => s.toLowerCase() === k);
+                            const inText = job.title.toLowerCase().includes(k) || 
+                                           job.company.toLowerCase().includes(k) || 
+                                           job.description.toLowerCase().includes(k);
+                            
+                            return hasSkill || inText;
+                        });
                         resolve(filtered);
                     } else {
                         resolve(allJobsList);
@@ -248,10 +308,57 @@ const api = {
 
                 // Add Application
                 if (endpoint.includes('/applications/apply')) {
-                    resolve({ success: true });
+                    const payload = JSON.parse(options.body);
+                    const job = allJobsList.find(j => j.id === payload.jobId);
+                    
+                    if (!job) {
+                        resolve({ success: false, message: 'Job not found' });
+                        return;
+                    }
+
+                    const mockApps = JSON.parse(localStorage.getItem('mockApplications')) || [];
+                    const newApp = {
+                        id: Date.now(),
+                        jobId: job.id,
+                        jobTitle: job.title,
+                        company: job.company,
+                        matchPercentage: job.matchPercentage || 0,
+                        status: 'APPLIED',
+                        appliedAt: new Date().toISOString(),
+                        coverLetter: payload.coverLetter
+                    };
+
+                    mockApps.unshift(newApp);
+                    localStorage.setItem('mockApplications', JSON.stringify(mockApps));
+                    
+                    resolve({ success: true, application: newApp });
                     return;
                 }
                 
+                // Profile Management
+                if (endpoint === '/users/profile') {
+                    const profile = JSON.parse(localStorage.getItem('mockProfileV3'));
+                    if (method === 'GET') {
+                        resolve(profile);
+                    } else if (method === 'PUT') {
+                        const payload = JSON.parse(options.body);
+                        const updated = { ...profile, ...payload };
+                        localStorage.setItem('mockProfileV3', JSON.stringify(updated));
+                        resolve(updated);
+                    }
+                    return;
+                }
+
+                // Resume Upload
+                if (endpoint === '/users/resume' && method === 'POST') {
+                    // In mock mode, we just record that a resume was uploaded
+                    const profile = JSON.parse(localStorage.getItem('mockProfileV3'));
+                    profile.resumePath = 'uploads/mock-resume.pdf';
+                    localStorage.setItem('mockProfileV3', JSON.stringify(profile));
+                    resolve({ success: true, message: 'Resume uploaded successfully' });
+                    return;
+                }
+
                 // Auth login/register
                 if (endpoint.includes('/auth/')) {
                     const profile = JSON.parse(localStorage.getItem('mockProfileV3'));
@@ -260,8 +367,40 @@ const api = {
                         userId: 1,
                         username: 'fullstackdev',
                         role: 'USER',
-                        fullName: profile.fullName
+                        fullName: profile.fullName,
+                        avatarUrl: profile.avatarUrl
                     });
+                    return;
+                }
+                if (endpoint.includes('/applications/') && endpoint.includes('/status') && method === 'PUT') {
+                    const appId = parseInt(endpoint.split('/')[2]);
+                    const status = JSON.parse(options.body).status;
+                    const mockApps = JSON.parse(localStorage.getItem('mockApplications'));
+                    const appIndex = mockApps.findIndex(a => a.id === appId);
+                    
+                    if (appIndex !== -1) {
+                        mockApps[appIndex].status = status;
+                        localStorage.setItem('mockApplications', JSON.stringify(mockApps));
+                        resolve(mockApps[appIndex]);
+                    } else {
+                        reject({ message: "Application not found" });
+                    }
+                    return;
+                }
+
+                // Applications - Withdraw/Delete
+                if (method === 'DELETE' && endpoint.startsWith('/applications/')) {
+                    const id = parseInt(endpoint.split('/').pop());
+                    let apps = JSON.parse(localStorage.getItem('mockApplications') || '[]');
+                    const initialCount = apps.length;
+                    apps = apps.filter(a => a.id !== id);
+                    
+                    if (apps.length === initialCount) {
+                        reject({ message: "Application not found" });
+                    } else {
+                        localStorage.setItem('mockApplications', JSON.stringify(apps));
+                        resolve({ message: "Application withdrawn successfully" });
+                    }
                     return;
                 }
 

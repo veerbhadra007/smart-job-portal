@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard — TalentMatch</title>
+    <title>Dashboard — Job Portal</title>
     <meta name="description" content="Your job application dashboard — track your applied jobs, match scores, and application status.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,11 +20,12 @@
                 <circle cx="20" cy="20" r="4" fill="white"/>
                 <defs><linearGradient id="gradS" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#4FACFE"/></linearGradient></defs>
             </svg>
-            <span>TalentMatch</span>
+            <span>Job Portal</span>
         </div>
         <nav class="sidebar-nav">
             <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
                 <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+                <span id="applied-count-badge" class="nav-badge hidden">0</span>
             </a>
             <a href="jobs.html" class="nav-item" id="nav-jobs">
                 <span class="nav-icon">💼</span><span class="nav-label">Browse Jobs</span>
@@ -37,7 +38,7 @@
             </a>
         </nav>
         <div class="sidebar-footer">
-            <div class="user-mini">
+            <div class="user-mini" onclick="window.location.href='profile.html'">
                 <div class="user-avatar" id="sidebar-avatar">J</div>
                 <div class="user-info-mini">
                     <span class="user-name-mini" id="sidebar-name">Loading...</span>

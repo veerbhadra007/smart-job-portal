@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile — TalentMatch</title>
+    <title>My Profile — Job Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
@@ -18,16 +18,16 @@
                 <circle cx="20" cy="20" r="4" fill="white"/>
                 <defs><linearGradient id="gradS3" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#4FACFE"/></linearGradient></defs>
             </svg>
-            <span>TalentMatch</span>
+            <span>Job Portal</span>
         </div>
         <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+            <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span><span id="applied-count-badge" class="nav-badge hidden">0</span></a>
             <a href="jobs.html" class="nav-item"><span class="nav-icon">💼</span><span class="nav-label">Browse Jobs</span></a>
             <a href="profile.html" class="nav-item active"><span class="nav-icon">👤</span><span class="nav-label">My Profile</span></a>
             <a href="post-job.html" class="nav-item employer-only hidden"><span class="nav-icon">➕</span><span class="nav-label">Post a Job</span></a>
         </nav>
         <div class="sidebar-footer">
-            <div class="user-mini">
+            <div class="user-mini" onclick="window.location.href='profile.html'">
                 <div class="user-avatar" id="sidebar-avatar">J</div>
                 <div class="user-info-mini">
                     <span class="user-name-mini" id="sidebar-name">Loading...</span>
@@ -51,10 +51,10 @@
             <!-- Left: Info Card -->
             <div class="profile-left">
                 <div class="card profile-card">
-                    <div class="profile-avatar-wrap" style="cursor:pointer; position:relative;" onclick="document.getElementById('avatar-upload').click()" title="Click to upload profile photo">
+                    <div class="profile-avatar-wrap" style="cursor:pointer; position:relative;" onclick="openPhotoLightbox()" title="Click to view or edit profile photo">
                         <div class="profile-avatar" id="profile-avatar-display">J</div>
                         <div class="profile-avatar-ring"></div>
-                        <div class="avatar-hover-overlay" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;color:white;opacity:0;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0">📸 Edit</div>
+                        <div class="avatar-hover-overlay" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;color:white;opacity:0;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0">🔍 View / Edit</div>
                     </div>
                     <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
                     <h2 class="profile-name" id="profile-name-display">Loading...</h2>
@@ -62,6 +62,7 @@
                     <p class="profile-email" id="profile-email-display">—</p>
 
                     <div class="profile-meta-list">
+                        <div class="meta-item" title="Applied Jobs"><span>📝</span><span id="profile-applied-display">0 Jobs Applied</span></div>
                         <div class="meta-item"><span>📞</span><span id="profile-phone-display">Not set</span></div>
                         <div class="meta-item"><span>📍</span><span id="profile-location-display">Not set</span></div>
                         <div class="meta-item"><span>🐙</span><span id="profile-github-display">Not set</span></div>
@@ -71,50 +72,128 @@
                     <div class="resume-section">
                         <p class="resume-label">Resume (PDF, Word, PPT)</p>
                         <div id="resume-status" class="resume-status">No resume uploaded</div>
-                        <label class="btn-outline resume-upload-btn" for="resume-file">
+                        <label class="btn-outline resume-upload-btn" for="resume-file" style="border-color: #94a3b8; color: #94a3b8; background: rgba(148, 163, 184, 0.05);">
                             📎 Upload Resume
                         </label>
                         <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.ppt,.pptx" style="display:none" onchange="uploadResume(this)">
                         <div id="resume-upload-msg" class="hidden form-success" style="margin-top:8px;font-size:13px"></div>
+                    </div>
+
+                    <div class="resume-section" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+                        <p class="resume-label">Internship Certificate (PDF, JPG, PNG)</p>
+                        <div id="cert-status" class="resume-status">No certificate uploaded</div>
+                        <label class="btn-outline cert-upload-btn" for="cert-file" style="border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.05);">
+                            🎓 Upload Certificate
+                        </label>
+                        <input type="file" id="cert-file" accept=".pdf,image/*" style="display:none" onchange="uploadCertificate(this)">
+                        <div id="cert-upload-msg" class="hidden form-success" style="margin-top:8px;font-size:13px"></div>
+                    </div>
+
+                    <div class="resume-section" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+                        <p class="resume-label">📜 Programming in Java (VTU)</p>
+                        <div id="java-cert-status" class="resume-status">No certificate uploaded</div>
+                        <label class="btn-outline java-cert-upload-btn" for="java-cert-file" style="border-color: #a78bfa; color: #a78bfa; background: rgba(167, 139, 250, 0.05);">
+                            📜 Upload Java Cert
+                        </label>
+                        <input type="file" id="java-cert-file" accept="image/*" style="display:none" onchange="uploadSpecialCert(this, 'java')">
+                        <div id="java-cert-upload-msg" class="hidden form-success" style="margin-top:8px;font-size:13px"></div>
+                    </div>
+
+                    <div class="resume-section" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+                        <p class="resume-label">📜 Municipal Solid Waste Management (VTU)</p>
+                        <div id="waste-cert-status" class="resume-status">No certificate uploaded</div>
+                        <label class="btn-outline waste-cert-upload-btn" for="waste-cert-file" style="border-color: #fb923c; color: #fb923c; background: rgba(251, 146, 60, 0.05);">
+                            📜 Upload Waste Mgmt Cert
+                        </label>
+                        <input type="file" id="waste-cert-file" accept="image/*" style="display:none" onchange="uploadSpecialCert(this, 'waste')">
+                        <div id="waste-cert-upload-msg" class="hidden form-success" style="margin-top:8px;font-size:13px"></div>
+                    </div>
+
+                    <div class="resume-section" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+                        <p class="resume-label">📜 Full Stack Development Course Certificate</p>
+                        <div id="extra-cert-status" class="resume-status">No certificate uploaded</div>
+                        <label class="btn-outline extra-cert-upload-btn" for="extra-cert-file" style="border-color: #34d399; color: #34d399; background: rgba(52, 211, 153, 0.05);">
+                            📜 Upload Course Cert
+                        </label>
+                        <input type="file" id="extra-cert-file" accept="image/*" style="display:none" onchange="uploadSpecialCert(this, 'extra')">
+                        <div id="extra-cert-upload-msg" class="hidden form-success" style="margin-top:8px;font-size:13px"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Right: Edit & Skills -->
             <div class="profile-right">
-                <!-- Edit Profile -->
-                <div class="card">
+                <!-- Profile Information Card -->
+                <div class="card" id="profile-info-card">
                     <div class="card-header">
-                        <h2 class="card-title">Edit Profile</h2>
-                        <button class="btn-primary btn-sm" onclick="saveProfile()">Save Changes</button>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="edit-fullname">Full Name</label>
-                            <input type="text" id="edit-fullname" placeholder="Your full name">
-                        </div>
-                        <div class="form-group">
-                            <label for="edit-phone">Phone</label>
-                            <input type="tel" id="edit-phone" placeholder="+1 234 567 890">
+                        <h2 class="card-title">Profile Information</h2>
+                        <div class="header-actions">
+                            <button id="edit-mode-btn" class="btn-outline btn-sm" onclick="toggleEditMode(true)">✏️ Edit Profile</button>
+                            <div id="edit-actions" class="hidden" style="display:flex; gap:8px">
+                                <button class="btn-outline btn-sm" onclick="toggleEditMode(false)">Cancel</button>
+                                <button class="btn-primary btn-sm" onclick="saveProfile()">Save Changes</button>
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="edit-location">Location</label>
-                        <input type="text" id="edit-location" placeholder="City, Country">
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="edit-github">GitHub Profile URL</label>
-                            <input type="url" id="edit-github" placeholder="https://github.com/...">
+                    
+                    <div class="profile-info-grid">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-fullname">Full Name</label>
+                                <input type="text" id="edit-fullname" class="view-mode-input-locked" disabled readonly placeholder="Your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-email">Email Address</label>
+                                <input type="email" id="edit-email" class="view-mode-input-locked" disabled readonly placeholder="yourname@example.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-phone">Phone</label>
+                                <input type="tel" id="edit-phone" class="view-mode-input-locked" disabled readonly placeholder="+1 234 567 890">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-location">Location</label>
+                                <input type="text" id="edit-location" class="view-mode-input-locked" disabled readonly placeholder="City, Country">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-github">GitHub Profile URL</label>
+                                <input type="url" id="edit-github" class="view-mode-input-locked" disabled readonly placeholder="https://github.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-linkedin">LinkedIn Profile URL</label>
+                                <input type="url" id="edit-linkedin" class="view-mode-input-locked" disabled readonly placeholder="https://linkedin.com/in/...">
+                            </div>
                         </div>
                         <div class="form-group">
-                            <label for="edit-linkedin">LinkedIn Profile URL</label>
-                            <input type="url" id="edit-linkedin" placeholder="https://linkedin.com/in/...">
+                            <label for="edit-bio">Bio / Professional Summary</label>
+                            <textarea id="edit-bio" class="view-mode-input-locked" disabled readonly rows="4" placeholder="Tell employers about yourself..."></textarea>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="edit-bio">Bio</label>
-                        <textarea id="edit-bio" rows="3" placeholder="Tell employers about yourself..."></textarea>
+                        
+                        <!-- Professional Sections -->
+                        <div class="divider" style="margin: 20px 0;"><span>Professional Details</span></div>
+                        
+                        <div class="form-group">
+                            <label for="edit-education">Education (Degree, University, Year)</label>
+                            <textarea id="edit-education" class="view-mode-input-locked" disabled readonly rows="2" placeholder="e.g. B.E in CS, VTU, 2024"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-internships">Internships (Role, Company, Duration, Description)</label>
+                            <textarea id="edit-internships" class="view-mode-input-locked" disabled readonly rows="3" placeholder="e.g. Java Intern, TechCorp, 6mo, Built APIs"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-projects">Projects (Title, Tech, Description)</label>
+                            <textarea id="edit-projects" class="view-mode-input-locked" disabled readonly rows="4" placeholder="e.g. Job Portal, React/Java, Job matching app"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-certs">Certifications (Comma separated)</label>
+                            <textarea id="edit-certs" class="view-mode-input-locked" disabled readonly rows="2" placeholder="e.g. Oracle Java, Google Cloud"></textarea>
+                        </div>
                     </div>
                     <div id="profile-save-msg" class="hidden"></div>
                 </div>
@@ -127,14 +206,25 @@
                     </div>
 
                     <div class="add-skill-row">
-                        <input type="text" id="new-skill-name" placeholder="e.g. React, Java, Python...">
-                        <select id="new-skill-level">
+                        <div style="flex:2; display:flex; flex-direction:column; gap:4px">
+                            <input type="text" id="new-skill-name" placeholder="e.g. React, Java, Python..." oninput="debounceJobCount(this.value)">
+                            <div id="skill-job-count-preview" class="field-hint hidden">Searching for matching jobs...</div>
+                        </div>
+                        <select id="new-skill-level" style="height:46px">
                             <option value="BEGINNER">Beginner</option>
                             <option value="INTERMEDIATE" selected>Intermediate</option>
                             <option value="ADVANCED">Advanced</option>
                             <option value="EXPERT">Expert</option>
                         </select>
-                        <button class="btn-primary" onclick="addSkill()">+ Add Skill</button>
+                        <button class="btn-primary" style="height:46px" onclick="addSkill()">+ Add Skill</button>
+                    </div>
+
+                    <div class="filter-row" style="margin: 20px 0; border-top: 1px solid var(--border); padding-top: 16px;">
+                        <button class="filter-chip active" onclick="filterSkills('ALL', this)">All</button>
+                        <button class="filter-chip" onclick="filterSkills('BEGINNER', this)">Beginner</button>
+                        <button class="filter-chip" onclick="filterSkills('INTERMEDIATE', this)">Intermediate</button>
+                        <button class="filter-chip" onclick="filterSkills('ADVANCED', this)">Advanced</button>
+                        <button class="filter-chip" onclick="filterSkills('EXPERT', this)">Expert</button>
                     </div>
 
                     <div id="skills-container" class="skills-grid">
@@ -146,6 +236,92 @@
             </div>
         </div>
     </main>
+</div>
+
+<!-- Photo Lightbox Modal -->
+<div id="photo-lightbox" class="modal-overlay hidden" onclick="closePhotoLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closePhotoLightbox(event)" style="top:-40px; right:-10px; color:white; font-size:30px">&times;</button>
+        <img id="lightbox-img" src="" alt="Profile Photo">
+        <div class="lightbox-actions">
+            <button class="btn-primary" onclick="document.getElementById('avatar-upload').click(); closePhotoLightbox(event)">
+                📸 Change Photo
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Resume Viewer Modal -->
+<div id="resume-modal" class="modal-overlay hidden" onclick="closeResumeModal(event)">
+    <div class="resume-wrapper" onclick="event.stopPropagation()">
+        <div class="resume-paper" id="resume-paper" style="transform: scale(1); transform-origin: top center;" onclick="event.stopPropagation()">
+            <header class="resume-paper-header">
+                <div style="display:flex; gap:24px; align-items:center">
+                    <div id="res-photo-wrap" class="resume-photo-mini"></div>
+                    <div class="resume-paper-brand">
+                        <h1 id="res-name">User Name</h1>
+                        <p id="res-role">Job Seeker</p>
+                    </div>
+                </div>
+                <div class="resume-paper-contact">
+                    <p id="res-email">email@example.com</p>
+                    <p id="res-phone">+1 234 567 890</p>
+                    <p id="res-loc">City, Country</p>
+                </div>
+            </header>
+            
+            <section class="resume-paper-section">
+                <h3 class="section-title">Professional Summary</h3>
+                <p id="res-bio">Professional bio goes here...</p>
+            </section>
+
+            <div class="resume-grid-2">
+                <section class="resume-paper-section">
+                    <h3 class="section-title">Education</h3>
+                    <div id="res-education" class="resume-list-items"></div>
+                </section>
+                <section class="resume-paper-section">
+                    <h3 class="section-title">Certifications</h3>
+                    <div id="res-certs" class="resume-list-items"></div>
+                </section>
+            </div>
+
+            <section class="resume-paper-section">
+                <h3 class="section-title">Experience & Internships</h3>
+                <div id="res-internships" class="resume-list-items"></div>
+            </section>
+
+            <section class="resume-paper-section">
+                <h3 class="section-title">Key Projects</h3>
+                <div id="res-projects" class="resume-list-items"></div>
+            </section>
+
+            <section class="resume-paper-section">
+                <h3 class="section-title">Technical Skills</h3>
+                <div id="res-skills" class="resume-skills-grid"></div>
+            </section>
+
+            <section class="resume-paper-section">
+                <h3 class="section-title">Online Presence</h3>
+                <p id="res-links">GitHub: github.com/user | LinkedIn: linkedin.com/in/user</p>
+            </section>
+
+            <footer class="resume-paper-footer">
+                <p>Generated by Job Portal — 2026</p>
+            </footer>
+        </div>
+    </div>
+    
+    <div class="resume-modal-actions" onclick="event.stopPropagation()">
+        <div class="zoom-controls">
+            <button class="btn-icon" onclick="zoomResume(0.1)" title="Zoom In"><span style="color:var(--primary-light); font-size:20px; font-weight:bold">+</span></button>
+            <button class="btn-icon" onclick="zoomResume(-0.1)" title="Zoom Out"><span style="color:var(--primary-light); font-size:20px; font-weight:bold">−</span></button>
+            <button class="btn-icon" onclick="fitToWidth()" title="Fit to Width">↔️</button>
+            <button class="btn-icon" onclick="resetZoom()" title="Reset Zoom">🔄</button>
+        </div>
+        <button class="btn-outline" onclick="window.print()">🖨 Print</button>
+        <button class="btn-primary" onclick="closeResumeModal()">Close</button>
+    </div>
 </div>
 
 <script src="js/api.js"></script>
