@@ -17,6 +17,9 @@ public class UserDto {
         private String bio;
         private String role;
         private String resumePath;
+        private String github;
+        private String linkedin;
+        private String avatarUrl;
         private List<SkillDto> skills;
         private long applicationCount;
     }
@@ -30,10 +33,14 @@ public class UserDto {
 
     @Data
     public static class UpdateProfileRequest {
+        private String email;
         private String fullName;
         private String phone;
         private String location;
         private String bio;
+        private String github;
+        private String linkedin;
+        private String avatarUrl;
     }
 
     @Data

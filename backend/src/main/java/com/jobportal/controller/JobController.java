@@ -18,6 +18,16 @@ public class JobController {
 
     @Autowired
     private JobService jobService;
+    
+    @GetMapping("/count")
+    public ResponseEntity<Map<String, Long>> getTotalJobCount() {
+        return ResponseEntity.ok(Map.of("count", jobService.getTotalJobCount()));
+    }
+
+    @GetMapping("/count-by-skill")
+    public ResponseEntity<Map<String, Long>> getJobCountBySkill(@RequestParam String skill) {
+        return ResponseEntity.ok(Map.of("count", jobService.getJobCountBySkill(skill)));
+    }
 
     @GetMapping
     public ResponseEntity<List<JobDto.JobResponse>> getAllJobs(Authentication authentication) {

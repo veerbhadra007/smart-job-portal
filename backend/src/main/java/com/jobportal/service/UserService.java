@@ -47,10 +47,19 @@ public class UserService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
+        if (request.getEmail() != null && !request.getEmail().equalsIgnoreCase(user.getEmail())) {
+            if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+                throw new RuntimeException("Email is already taken");
+            }
+            user.setEmail(request.getEmail());
+        }
         if (request.getFullName() != null) user.setFullName(request.getFullName());
         if (request.getPhone() != null) user.setPhone(request.getPhone());
         if (request.getLocation() != null) user.setLocation(request.getLocation());
         if (request.getBio() != null) user.setBio(request.getBio());
+        if (request.getGithub() != null) user.setGithub(request.getGithub());
+        if (request.getLinkedin() != null) user.setLinkedin(request.getLinkedin());
+        if (request.getAvatarUrl() != null) user.setAvatarUrl(request.getAvatarUrl());
 
         user = userRepository.save(user);
         return mapToProfileResponse(user);
@@ -129,6 +138,9 @@ public class UserService {
         response.setBio(user.getBio());
         response.setRole(user.getRole().name());
         response.setResumePath(user.getResumePath());
+        response.setGithub(user.getGithub());
+        response.setLinkedin(user.getLinkedin());
+        response.setAvatarUrl(user.getAvatarUrl());
         response.setApplicationCount(applicationRepository.countByUserId(user.getId()));
 
         List<Skill> skills = skillRepository.findByUserId(user.getId());

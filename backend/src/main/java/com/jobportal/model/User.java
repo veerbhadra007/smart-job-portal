@@ -34,12 +34,12 @@ public class User {
     private Role role = Role.USER;
 
     private String resumePath;
-
     private String phone;
-
     private String location;
-
     private String bio;
+    private String github;
+    private String linkedin;
+    private String avatarUrl;
 
     @Column(updatable = false)
     @Builder.Default

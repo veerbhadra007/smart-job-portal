@@ -117,6 +117,14 @@ public class JobService {
         jobRepository.save(job);
     }
 
+    public long getTotalJobCount() {
+        return jobRepository.countByActiveTrue();
+    }
+
+    public long getJobCountBySkill(String skillName) {
+        return jobRepository.countBySkill(skillName);
+    }
+
     private JobDto.JobResponse mapToJobResponse(Job job, Long currentUserId) {
         JobDto.JobResponse response = new JobDto.JobResponse();
         response.setId(job.getId());

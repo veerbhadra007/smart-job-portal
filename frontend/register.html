@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — Job Portal</title>
+    <meta name="description" content="Join Job Portal today. Create an account to discover jobs and manage your professional profile.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+    <!-- Left Panel -->
+    <div class="auth-left">
+        <div class="auth-brand">
+            <div class="brand-logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="12" fill="url(#gradR)"/>
+                    <path d="M12 20C12 15.58 15.58 12 20 12C24.42 12 28 15.58 28 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="20" cy="20" r="4" fill="white"/>
+                    <defs>
+                        <linearGradient id="gradR" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#6C63FF"/>
+                            <stop offset="100%" stop-color="#4FACFE"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-name">Job Portal</span>
+        </div>
+        <h1 class="auth-hero-title">Start Your <br><span class="gradient-text">Success Story</span></h1>
+        <p class="auth-hero-sub">Join thousands of professionals finding their dream roles. One profile, endless opportunities.</p>
+        <div class="auth-features">
+            <div class="feature-chip"><span>✨</span> Smart Match</div>
+            <div class="feature-chip"><span>📄</span> AI Resume Scan</div>
+            <div class="feature-chip"><span>🏢</span> Top Tier Firms</div>
+        </div>
+        <div class="auth-stats">
+            <div class="stat"><span class="stat-num">95%</span><span class="stat-label">Placement Rate</span></div>
+            <div class="stat"><span class="stat-num">2M+</span><span class="stat-label">Applications</span></div>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="auth-right">
+        <div class="auth-card">
+            <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+                <h2 class="form-title">Create Account ✨</h2>
+                <p class="form-subtitle">Fill in your details to get started.</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-fullname">Full Name</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">✏️</span>
+                            <input type="text" id="reg-fullname" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="reg-username" placeholder="johndoe" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="reg-email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6">
+                        <button type="button" class="eye-toggle" onclick="togglePassword('reg-password', this)">👁</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>I am a...</label>
+                    <div class="role-selector">
+                        <label class="role-option active" id="role-user">
+                            <input type="radio" name="role" value="USER" checked>
+                            <span class="role-icon">🔍</span>
+                            <span class="role-label">Job Seeker</span>
+                        </label>
+                        <label class="role-option" id="role-employer">
+                            <input type="radio" name="role" value="EMPLOYER">
+                            <span class="role-icon">🏢</span>
+                            <span class="role-label">Employer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="register-error" class="form-error hidden"></div>
+
+                <button type="submit" class="btn-primary" id="register-btn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loader hidden"></span>
+                </button>
+
+                <p class="form-switch">Already have an account? <a href="login.html">Sign in</a></p>
+
+                <div class="external-auth">
+                    <div class="divider"><span>Or continue with</span></div>
+                    <div class="social-btns">
+                        <button type="button" class="social-btn" onclick="handleSocialLogin('Google')">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"> Google
+                        </button>
+                        <button type="button" class="social-btn" onclick="handleSocialLogin('GitHub')">
+                            <img src="https://www.svgrepo.com/show/512317/github-142.svg" alt="GitHub"> GitHub
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

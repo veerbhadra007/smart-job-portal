@@ -20,4 +20,9 @@ public interface JobRepository extends JpaRepository<Job, Long> {
 
     @Query("SELECT j FROM Job j WHERE j.active = true AND j.location LIKE %:location%")
     List<Job> findByLocation(@Param("location") String location);
+
+    long countByActiveTrue();
+
+    @Query("SELECT COUNT(j) FROM Job j JOIN j.requiredSkills s WHERE j.active = true AND LOWER(s) = LOWER(:skill)")
+    long countBySkill(@Param("skill") String skill);
 }
